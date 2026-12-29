@@ -90,15 +90,14 @@ export default class Cabin extends Phaser.Scene {
        let isJournalOpen = false
        JournalIcon.on('pointerdown', (pointer) => {
     console.log('Journal button clicked at: ', pointer.x, pointer.y);
-          if (isJournalOpen) {
-        JournalIcon.setTexture('JournalIcon');
+          if (isJournalOpen === true) {
+        UI_Closed.setTexture('JournalOpened');
     } else {
-        JournalIcon.setTexture('JournalOpened'); 
+        UI_Closed.setTexture('UI_Closed'); 
     }
-    isJournalOpen = !isJournalOpen; 
 });
 
-       const InventoryIcon = this.add.image(1035, 520, 'InventoryIcon').setScale(0.61).setInteractive({
+       const InventoryIcon = this.add.image(1032, 520, 'InventoryIcon').setScale(0.61).setInteractive({
            hitArea: new Phaser.Geom.Rectangle(0, 0, 134, 116),
      hitAreaCallback: Phaser.Geom.Rectangle.Contains,
      useHandCursor: true
@@ -108,15 +107,15 @@ export default class Cabin extends Phaser.Scene {
        let isInventoryOpen = false
        InventoryIcon.on('pointerdown', (pointer) => {
     console.log('Inventory button clicked at: ', pointer.x, pointer.y); 
-          if (isInventoryOpen) {
-        InventoryIcon.setTexture('InventoryIcon');
+          if (isInventoryOpen === true) {
+        UI_Closed.setTexture('InventoryOpened');
     } else {
-        InventoryIcon.setTexture('InventoryOpened'); 
+        UI_Closed.setTexture('UI_Closed'); 
     }
-    isInventoryOpen = !isInventoryOpen;
        });
     }
-
+//Have to change inventory position, set texture only sets the image at the position of the icon fix that for inventory and journal.    
+//You could set the primary image to be opened journal, keep the icons to change to the open jpurnal texture to it.
     //Translation check to see if soemthing can be translated
         //checkTranslation(word, dictionaryLines) {
             //let Transaltion = null;
