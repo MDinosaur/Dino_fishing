@@ -58,7 +58,7 @@ export default class Cabin extends Phaser.Scene {
                Note.visible = false;
                Note.disableInteractive();
                
-               // showDialogue(message) 
+               //showDialogue(message); 
     //const dialogueBg = this.add.rectangle(720, 400, 600, 200, 0x000000, 0.7)
     //const dialogueText = this.add.text(720, 400, 'Note info', { 
         //font: '32px Arial', 
@@ -90,30 +90,30 @@ export default class Cabin extends Phaser.Scene {
        let isJournalOpen = false
        JournalIcon.on('pointerdown', (pointer) => {
     console.log('Journal button clicked at: ', pointer.x, pointer.y);
-          //if (isJournalOpen) {
-        //JournalIcon.setTexture('JournalIcon');
-    //} else {
-        //JournalIcon.setTexture('JournalOpened'); 
-    //}
-    //isJournalOpen = !isJournalOpen; 
+          if (isJournalOpen) {
+        JournalIcon.setTexture('JournalIcon');
+    } else {
+        JournalIcon.setTexture('JournalOpened'); 
+    }
+    isJournalOpen = !isJournalOpen; 
 });
 
-       const InventoryIcon = this.add.image(1027, 520, 'InventoryIcon').setScale(0.61).setInteractive({
+       const InventoryIcon = this.add.image(1035, 520, 'InventoryIcon').setScale(0.61).setInteractive({
            hitArea: new Phaser.Geom.Rectangle(0, 0, 134, 116),
      hitAreaCallback: Phaser.Geom.Rectangle.Contains,
      useHandCursor: true
         });
        console.log(`InventorylIcon: x=${InventoryIcon.x}, y=${InventoryIcon.y}`);
 
-       //let isInventoryOpen = false
+       let isInventoryOpen = false
        InventoryIcon.on('pointerdown', (pointer) => {
     console.log('Inventory button clicked at: ', pointer.x, pointer.y); 
-          //if (isInventoryOpen) {
-        //InventoryIcon.setTexture('InventoryIcon');
-    //} else {
-        //InventoryIcon.setTexture('InventoryOpened'); 
-    //}
-    //isInventoryOpen = !isInventoryOpen;
+          if (isInventoryOpen) {
+        InventoryIcon.setTexture('InventoryIcon');
+    } else {
+        InventoryIcon.setTexture('InventoryOpened'); 
+    }
+    isInventoryOpen = !isInventoryOpen;
        });
     }
 
