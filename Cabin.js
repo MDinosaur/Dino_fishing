@@ -92,6 +92,7 @@ export default class Cabin extends Phaser.Scene {
     console.log('Journal button clicked at: ', pointer.x, pointer.y);
           if (isJournalOpen === true) {
         UI_Closed.setTexture('JournalOpened');
+        JournalIcon.visible = false
     } else {
         UI_Closed.setTexture('UI_Closed'); 
     }
@@ -107,15 +108,17 @@ export default class Cabin extends Phaser.Scene {
        let isInventoryOpen = false
        InventoryIcon.on('pointerdown', (pointer) => {
     console.log('Inventory button clicked at: ', pointer.x, pointer.y); 
-          if (isInventoryOpen === true) {
+          //how does it know its true? if the button is clicked than its true. if this is true than ui change. 
+         if (isInventoryOpen === true) {
         UI_Closed.setTexture('InventoryOpened');
+        InventoryIcon.visible = false
     } else {
         UI_Closed.setTexture('UI_Closed'); 
     }
        });
     }
-//Have to change inventory position, set texture only sets the image at the position of the icon fix that for inventory and journal.    
-//You could set the primary image to be opened journal, keep the icons to change to the open jpurnal texture to it.
+   //const EEL_PHOTO = this.add.image(x, y, '').setScale(0.61)
+
     //Translation check to see if soemthing can be translated
         //checkTranslation(word, dictionaryLines) {
             //let Transaltion = null;
