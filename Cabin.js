@@ -117,7 +117,7 @@ export default class Cabin extends Phaser.Scene {
     }
        });
     }
-   //const EEL_PHOTO = this.add.image(x, y, '').setScale(0.61)
+  
 
     //Translation check to see if soemthing can be translated
         //checkTranslation(word, dictionaryLines) {
